@@ -1,44 +1,42 @@
-/* Fame Software — petit JS statique (groupe A)
-   Bascule FR/EN, menu mobile, annee courante.
-   Aucun appel reseau, aucune donnee simulee, aucune IA en direct. */
+/* Fame Style — portail artiste R3R Production.
+   Bascule FR/EN (data-fr / data-en) + boutons de téléchargement.
+   Le paiement PayPal n'est pas branché : aucun fichier n'est distribué. */
 (function () {
   "use strict";
 
-  // Annee courante dans le pied de page
-  var yearEls = document.querySelectorAll("[data-year]");
-  var year = new Date().getFullYear();
-  yearEls.forEach(function (el) { el.textContent = String(year); });
+  var currentLang = "fr";
 
-  // Menu mobile
-  var toggle = document.querySelector("[data-nav-toggle]");
-  var nav = document.querySelector("[data-main-nav]");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
-
-  // Bascule FR / EN : change html lang + les textes avec data-fr / data-en
-  var buttons = document.querySelectorAll("[data-lang-toggle]");
   function applyLang(lang) {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-fr]").forEach(function (el) {
-      var text = el.getAttribute(lang === "en" ? "data-en" : "data-fr");
-      if (text) el.textContent = text;
-    });
-    buttons.forEach(function (btn) {
-      btn.textContent = lang === "en" ? "FR" : "EN";
-      btn.setAttribute("aria-label", lang === "en" ? "Passer au francais" : "Switch to English");
-    });
-    try { localStorage.setItem("fame-lang", lang); } catch (e) { /* stockage indisponible : on ignore */ }
+    currentLang = lang;
+    document.documentElement.lang = lang === "fr" ? "fr" : "en";
+    var els = document.querySelectorAll("[data-fr][data-en]");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      el.textContent = lang === "fr" ? el.getAttribute("data-fr") : el.getAttribute("data-en");
+    }
+    var btnFr = document.getElementById("btn-fr");
+    var btnEn = document.getElementById("btn-en");
+    if (btnFr) btnFr.classList.toggle("active", lang === "fr");
+    if (btnEn) btnEn.classList.toggle("active", lang === "en");
   }
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      applyLang(document.documentElement.lang === "en" ? "fr" : "en");
-    });
+
+  function showPaymentNote() {
+    var msg = document.getElementById("payment-msg");
+    if (!msg) return;
+    msg.textContent = currentLang === "fr"
+      ? "Paiement bientôt disponible — le paiement PayPal n\u2019est pas encore branch\u00e9."
+      : "Payment coming soon \u2014 PayPal payment is not connected yet.";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var btnFr = document.getElementById("btn-fr");
+    var btnEn = document.getElementById("btn-en");
+    if (btnFr) btnFr.addEventListener("click", function () { applyLang("fr"); });
+    if (btnEn) btnEn.addEventListener("click", function () { applyLang("en"); });
+    var btns = document.querySelectorAll(".dl-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", showPaymentNote);
+    }
+    applyLang("fr");
   });
-  var saved = null;
-  try { saved = localStorage.getItem("fame-lang"); } catch (e) { saved = null; }
-  if (saved === "en" || saved === "fr") applyLang(saved);
 })();
