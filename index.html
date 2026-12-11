@@ -19,6 +19,8 @@
 <meta name="twitter:image" content="https://r3rproduction.github.io/famestyle/assets/og-partage-bilingue.jpg">
 <link rel="stylesheet" href="assets/css/fame.css">
 <script src="assets/js/fame.js" defer></script>
+<script src="assets/player-engine.js" defer></script>
+<script src="assets/fame-45tours-cover.js" defer></script>
 <script src="assets/fame-ecoutes-local.js" defer data-site="famestyle" data-base="6089935"></script>
 <style>
 /* Lettrage signature OMEGA AI — approuvé par Steve 2026-12-06 : serif blanc sur fond noir (navigation déjà sombre : pastille noire non nécessaire) */
@@ -78,6 +80,221 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <!-- RELOOK-ARTISTES-B:FIN -->
+<style>
+/* Lecteur 45 tours — même design que les autres portails artistes (El-Padré/Chikas), palette du site. */
+#lecteur .card{background:#111111;border:1px solid #2b2b2b;border-radius:12px;}
+/* ---- Lecteur 45 tours (extrait du portail Chikas, modèle commun) ---- */
+
+/* ---- Lecteur 45 tours : tout est scopé sous #lecteur ------------------ */
+#lecteur .lecteur-carte{padding:28px}
+
+#lecteur .lecteur-compte-ligne{text-align:center;margin:0 0 8px}
+
+#lecteur-compte{color:#e8c766;font-weight:bold}
+
+#lecteur .lecteur-intro{text-align:center;color:#ccc;margin:0 0 28px}
+
+
+/* ---- Haut du lecteur : platine + panneau ------------------------------ */
+#lecteur .lecteur-haut{display:flex;flex-direction:column;align-items:center;gap:28px}
+
+#lecteur .lecteur-panneau{width:100%;max-width:460px}
+
+
+/* ---- Platine + vinyle -------------------------------------------------- */
+#lecteur .lecteur-platine{position:relative;flex:0 0 auto;line-height:0}
+
+#lecteur .vinyle{
+  --vinyle-taille:320px;
+  width:var(--vinyle-taille);height:var(--vinyle-taille);
+  margin:0 auto;border-radius:50%;position:relative;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, #050505 0 2px, #1c1c1c 2px 3px, #050505 3px 5px);
+  border:1px solid #333;
+  box-shadow:0 0 44px rgba(194,24,91,.28), 0 10px 30px rgba(0,0,0,.8), inset 0 0 0 6px #000;
+}
+
+/* Reflet léger sur le vinyle (ne tourne pas avec le disque : il est fixe) */
+#lecteur .lecteur-platine::after{
+  content:"";position:absolute;inset:0;margin:0 auto;
+  width:var(--vinyle-taille);height:var(--vinyle-taille);border-radius:50%;
+  background:conic-gradient(from 210deg, transparent 0deg, rgba(255,255,255,.10) 40deg, transparent 90deg, transparent 180deg, rgba(255,255,255,.05) 230deg, transparent 280deg);
+  pointer-events:none;
+}
+
+/* Rotation : UNIQUEMENT quand .playing est présent (ajouté par le JS). */
+@keyframes lecteur-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+#lecteur .vinyle.playing{animation:lecteur-spin 3s linear infinite}
+
+/* Étiquette centrale rose foncé */
+#lecteur .vinyle-etiquette{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:34%;height:34%;border-radius:50%;
+  background:radial-gradient(circle at 50% 35%, #d4a017, #d4a017 70%, #d4a017);
+  border:2px solid rgba(255,255,255,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#fff;line-height:1.25;padding:4px;
+}
+
+#lecteur .vinyle-etiquette .vinyle-nom{font-weight:bold;letter-spacing:.12em;font-size:clamp(.7rem,2.6vw,1rem);text-transform:uppercase}
+
+#lecteur .vinyle-etiquette .vinyle-format{font-size:clamp(.6rem,2vw,.8rem);letter-spacing:.3em;text-transform:uppercase}
+
+#lecteur .vinyle-etiquette .vinyle-label{font-size:clamp(.5rem,1.8vw,.68rem);letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+
+/* Trou central + axe (spindle) : par-dessus l'étiquette */
+#lecteur .vinyle-axe{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:#fff;border:2px solid #111;
+  box-shadow:0 0 0 2px rgba(255,255,255,.35);
+}
+
+/* Bras de lecture décoratif (CSS seul, ne touche pas au contrat JS) */
+#lecteur .vinyle-bras{position:absolute;top:-14px;right:-6px;width:120px;height:120px;pointer-events:none}
+
+#lecteur .vinyle-bras-pivot{
+  position:absolute;top:0;right:0;width:34px;height:34px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #444, #111 70%);
+  border:2px solid #d4a017;
+}
+
+#lecteur .vinyle-bras::before{
+  content:"";position:absolute;top:14px;right:14px;width:8px;height:96px;
+  background:linear-gradient(#ddd,#888);border-radius:4px;
+  transform:rotate(-32deg);transform-origin:top center;
+}
+
+#lecteur .vinyle.playing ~ .vinyle-bras::before{transform:rotate(-18deg)}
+
+
+/* ---- Titre en cours ----------------------------------------------------- */
+#lecteur .lecteur-en-cours{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+
+#lecteur-pochette{
+  width:76px;height:76px;flex:0 0 76px;object-fit:cover;
+  border-radius:10px;border:1px solid #333;display:block;background:#111;
+}
+
+#lecteur-titre{font-weight:bold;font-size:1.15rem;line-height:1.3}
+
+#lecteur-album{color:#ccc;font-size:.95rem;margin-top:2px}
+
+
+/* ---- Contrôles ---------------------------------------------------------- */
+#lecteur .lecteur-controles{display:flex;gap:16px;align-items:center;justify-content:center;margin-bottom:8px}
+
+#lecteur .lecteur-controles button{
+  background:#111;border:1px solid #d4a017;border-radius:50%;color:#fff;
+  cursor:pointer;font-family:inherit;font-weight:bold;
+  width:56px;height:56px;font-size:1.25rem;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+
+#lecteur .lecteur-controles button:hover{background:#d4a017}
+
+#lecteur .lecteur-controles button:focus-visible{outline:2px solid #d4a017;outline-offset:3px}
+
+#lecteur-play{
+  width:76px !important;height:76px !important;font-size:1.8rem !important;
+  background:#d4a017 !important;border-color:#d4a017 !important;
+  box-shadow:0 0 26px rgba(194,24,91,.5);
+}
+
+#lecteur-play:hover{background:#e8c766 !important}
+
+#lecteur-etat{text-align:center;color:#ccc;font-size:.9rem;margin:0 0 16px}
+
+#lecteur-mode{text-align:center;color:#ccc;font-size:.9rem;margin:-8px 0 16px}
+
+
+/* ---- Progression + temps ------------------------------------------------ */
+#lecteur-progress{
+  height:12px;background:#222;border:1px solid #333;border-radius:999px;
+  cursor:pointer;overflow:hidden;margin-bottom:8px;
+}
+
+#lecteur-progress-barre{height:100%;width:0%;background:#e8c766;border-radius:999px}
+
+#lecteur .lecteur-temps-ligne{text-align:right;color:#ccc;font-size:.9rem;margin-bottom:16px}
+
+#lecteur-temps{font-variant-numeric:tabular-nums}
+
+
+/* ---- Volume -------------------------------------------------------------- */
+#lecteur .lecteur-volume-ligne{display:flex;gap:12px;align-items:center;justify-content:center}
+
+#lecteur .lecteur-volume-ligne label{font-weight:bold;white-space:nowrap}
+
+#lecteur-volume{width:180px;max-width:60%;accent-color:#d4a017;cursor:pointer}
+
+#lecteur-audio{display:none}
+
+
+/* ---- Liste des titres ---------------------------------------------------- */
+#lecteur .lecteur-liste-titre{
+  color:#e8c766;font-size:1.4rem;border-bottom:2px solid #d4a017;
+  padding-bottom:12px;margin:36px 0 20px;
+}
+
+#lecteur .lecteur-liste-vide{color:#ccc;text-align:center}
+
+#lecteur .lecteur-groupe{display:flex;gap:12px;align-items:center;margin:22px 0 10px}
+
+#lecteur .lecteur-groupe-pochette{
+  width:56px;height:56px;flex:0 0 56px;object-fit:cover;
+  border-radius:6px;border:1px solid #333;display:block;background:#111;
+}
+
+#lecteur .lecteur-groupe-titre{margin:0;font-size:1.15rem}
+
+#lecteur .lecteur-piste{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  background:#111;border:1px solid #333;border-left:3px solid #d4a017;
+  border-radius:10px;padding:10px 12px;margin:0 0 10px;
+}
+
+#lecteur .lecteur-piste .lecteur-piste-titre{font-weight:bold;flex:1;min-width:0}
+
+#lecteur .lecteur-piste .lecteur-piste-meta{color:#ccc;font-size:.88rem}
+
+#lecteur .lecteur-piste.jouable{cursor:pointer}
+
+#lecteur .lecteur-piste.jouable:hover{background:#1A000D;border-color:#d4a017}
+
+#lecteur .lecteur-piste.jouable.en-cours{background:#1A000D;border-color:#d4a017}
+
+#lecteur .lecteur-piste.jouable.en-cours .lecteur-piste-titre{color:#e8c766}
+
+#lecteur .lecteur-piste.jouable .lecteur-piste-icone{color:#e8c766;font-weight:bold}
+
+#lecteur .lecteur-piste.non-jouable{opacity:.85}
+
+#lecteur .lecteur-piste .track-links{font-size:.85em;white-space:nowrap}
+
+#lecteur .lecteur-piste .track-soon{color:#888;font-size:.85em}
+
+#lecteur .lecteur-piste{min-height:48px;padding:12px 20px}
+
+#lecteur-progress{padding:18px 0}
+
+#lecteur-volume{height:48px}
+
+/* Boutons lecteur video / instrumentaux : memes minimums. */
+
+/* Corrections bêta 2026-12-11 — boîte promo (même mécanisme que Chikas) + messages par titre. Palette du site (--rl-*), design inchangé. */
+.promo-box{border:1px solid var(--rl-line);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.promo-box p{margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.promo-box label{font-weight:bold}
+.promo-box input{flex:1;min-width:200px;min-height:48px;padding:12px 16px;border-radius:999px;font:inherit}
+.promo-box button{min-height:48px;padding:12px 20px;border-radius:999px;font:inherit;font-weight:bold;cursor:pointer;background:var(--rl-accent);color:#000;border:1px solid var(--rl-accent)}
+#promo-msg{font-weight:bold}
+.dl-msg{display:block;margin-top:6px;font-weight:bold}
+.listen-mp3-btn{cursor:pointer}
+.lecteur-piste.jouable:focus-visible{outline:2px solid var(--rl-accent);outline-offset:2px}
+.track-cover{width:48px;height:48px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:8px}
+</style>
 </head>
 <body class="famestyle">
 <a href="#contenu" class="skip-link" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
@@ -145,7 +362,7 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
       <li><strong data-ecoutes-grand-total data-ecoutes-base="22683">22 683</strong><span data-fr="grand total d’écoutes" data-en="grand total of plays">grand total d’écoutes</span></li>
     </ul>
     
-    <p class="note" data-fr="Source : Free Music Distribution, données à jour au 1er déc. 2026. Tableau complet du label sur le portail R3R Production. Base en ligne (tous sites) corrigée le 8 déc. 2026 suite à l'analyse OMEGA AI de minuit : 22 683 écoutes mesurées = Spotify 18 202 + distributeur 4 481. L'ancien agrégat 6 089 935 additionnait les vues UGC (6 070 000) et YouTube (1 733) : les vues ne sont pas des écoutes et ne s'additionnent plus. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Grand total = écoutes en ligne + écoutes du portail. Aucun lecteur MP3 sur ce portail pour l’instant : le compteur du portail reste à 0 tant qu’aucun titre n’y est lu." data-en="Source: Free Music Distribution, data current as of Dec. 1, 2026. Full label table on the R3R Production portal. Online base (all sites) corrected Dec. 8, 2026 following the OMEGA AI midnight analysis: 22,683 measured plays = Spotify 18,202 + distributor 4,481. The former aggregate 6,089,935 added UGC views (6,070,000) and YouTube views (1,733): views are not plays and are no longer added. Portal plays: counted locally (1 play per MP3 play), updated at midnight sharp — this browser only, until the server total exists. Grand total = online plays + portal plays. No MP3 player on this portal yet: the portal counter stays at 0 until a track is played here.">Source : Free Music Distribution, données à jour au 1er déc. 2026. Tableau complet du label sur le portail R3R Production. Base en ligne (tous sites) corrigée le 8 déc. 2026 suite à l'analyse OMEGA AI de minuit : 22 683 écoutes mesurées = Spotify 18 202 + distributeur 4 481. L'ancien agrégat 6 089 935 additionnait les vues UGC (6 070 000) et YouTube (1 733) : les vues ne sont pas des écoutes et ne s'additionnent plus. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Grand total = écoutes en ligne + écoutes du portail. Aucun lecteur MP3 sur ce portail pour l’instant : le compteur du portail reste à 0 tant qu’aucun titre n’y est lu.</p>
+    <p class="note" data-fr="Source : Free Music Distribution, données à jour au 1er déc. 2026. Tableau complet du label sur le portail R3R Production. Base en ligne (tous sites) corrigée le 8 déc. 2026 suite à l'analyse OMEGA AI de minuit : 22 683 écoutes mesurées = Spotify 18 202 + distributeur 4 481. L'ancien agrégat 6 089 935 additionnait les vues UGC (6 070 000) et YouTube (1 733) : les vues ne sont pas des écoutes et ne s'additionnent plus. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Grand total = écoutes en ligne + écoutes du portail. Lecteur MP3 sur ce portail : 13 titres jouables ; le compteur du portail compte les lectures réelles du lecteur." data-en="Source: Free Music Distribution, data current as of Dec. 1, 2026. Full label table on the R3R Production portal. Online base (all sites) corrected Dec. 8, 2026 following the OMEGA AI midnight analysis: 22,683 measured plays = Spotify 18,202 + distributor 4,481. The former aggregate 6,089,935 added UGC views (6,070,000) and YouTube views (1,733): views are not plays and are no longer added. Portal plays: counted locally (1 play per MP3 play), updated at midnight sharp — this browser only, until the server total exists. Grand total = online plays + portal plays. MP3 player on this portal: 13 playable tracks; the portal counter counts real plays in the player.">Source : Free Music Distribution, données à jour au 1er déc. 2026. Tableau complet du label sur le portail R3R Production. Base en ligne (tous sites) corrigée le 8 déc. 2026 suite à l'analyse OMEGA AI de minuit : 22 683 écoutes mesurées = Spotify 18 202 + distributeur 4 481. L'ancien agrégat 6 089 935 additionnait les vues UGC (6 070 000) et YouTube (1 733) : les vues ne sont pas des écoutes et ne s'additionnent plus. Écoutes du portail : comptées localement (1 écoute par lecture MP3), mises à jour à minuit pile — ce navigateur seulement en attendant le total serveur. Grand total = écoutes en ligne + écoutes du portail. Lecteur MP3 sur ce portail : 13 titres jouables ; le compteur du portail compte les lectures réelles du lecteur.</p>
   <style>#chiffres table{width:100%;border-collapse:collapse;margin:0 0 16px}#chiffres th,#chiffres td{border:1px solid rgba(255,255,255,.25);padding:8px 10px;text-align:left;vertical-align:top}#chiffres th{background:#111}#chiffres .modele-note{font-size:14px;opacity:.9}</style>
 <h3 class="sec" style="text-align:center" data-fr="Par plateforme" data-en="By platform">Par plateforme</h3>
 <p style="text-align:center"><span data-fr="Chaque source compte différemment : les totaux sont donnés par source, jamais mélangés. Les vues ne sont pas des écoutes." data-en="Each source counts differently: totals are given per source, never mixed. Views are not plays.">Chaque source compte différemment : les totaux sont donnés par source, jamais mélangés. Les vues ne sont pas des écoutes.</span></p>
@@ -158,7 +375,7 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
 <tr><td><strong><span data-fr="Revenus (distributeur)" data-en="Revenue (distributor)">Revenus (distributeur)</span></strong></td><td><strong>138,47 €</strong></td><td><span data-fr="30 derniers jours, Free Music Distribution (1er déc. 2026)" data-en="last 30 days, Free Music Distribution (Dec. 1, 2026)">30 derniers jours, Free Music Distribution (1er déc. 2026)</span></td></tr>
 <tr><td><strong><span data-fr="Audiomack" data-en="Audiomack">Audiomack</span></strong></td><td><strong>Non mesuré</strong></td><td><span data-fr="lien officiel sur le portail, aucun compteur vérifié" data-en="official link on the portal, no verified counter">lien officiel sur le portail, aucun compteur vérifié</span></td></tr>
 <tr><td><strong><span data-fr="MP3" data-en="MP3">MP3</span></strong></td><td><strong>13</strong></td><td><span data-fr="titres vérifiés en ligne (5 déc. 2026)" data-en="tracks verified online (Dec. 5, 2026)">titres vérifiés en ligne (5 déc. 2026)</span></td></tr>
-<tr><td><strong><span data-fr="Portail" data-en="Portal">Portail</span></strong></td><td><strong>0</strong></td><td><span data-fr="écoutes du portail (compteur local, 1 écoute par lecture MP3) — aucun lecteur MP3 sur ce portail pour l’instant" data-en="portal plays (local counter, 1 play per MP3 play) — no MP3 player on this portal yet">écoutes du portail (compteur local, 1 écoute par lecture MP3) — aucun lecteur MP3 sur ce portail pour l’instant</span></td></tr>
+<tr><td><strong><span data-fr="Portail" data-en="Portal">Portail</span></strong></td><td><strong>0</strong></td><td><span data-fr="écoutes du portail (compteur local, 1 écoute par lecture MP3 dans le lecteur — 13 titres jouables)" data-en="portal plays (local counter, 1 play per MP3 play in the player — 13 playable tracks)">écoutes du portail (compteur local, 1 écoute par lecture MP3 dans le lecteur — 13 titres jouables)</span></td></tr>
 <tr><td><strong><span data-fr="Grand total" data-en="Grand total">Grand total</span></strong></td><td><strong>22 180</strong></td><td><span data-fr="écoutes mesurées par source (Spotify 18 202 + distributeur 3 978) + lectures du portail — total de l’analyse : 22 683, voir la note sur l’écart de 503" data-en="measured plays per source (Spotify 18,202 + distributor 3,978) + portal plays — analysis total: 22,683, see the note on the 503 gap">écoutes mesurées par source (Spotify 18 202 + distributeur 3 978) + lectures du portail — total de l’analyse : 22 683, voir la note sur l’écart de 503</span></td></tr>
 </table>
 <h3 class="sec" style="text-align:center" data-fr="Compteurs par artiste — totaux et 30 derniers jours" data-en="Counters per artist — all-time totals and last 30 days">Compteurs par artiste — totaux et 30 derniers jours</h3>
@@ -209,7 +426,7 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
   <section id="discographie">
     <h2 data-fr="Discographie" data-en="Discography">Discographie</h2>
     <p data-fr="27 chansons — album « Fame » (Pt.1), album « Le Blues d’la Métropole » et compilations finales Pt.2 et Pt.3 (8 titres chacune, aucun doublon). Écoute chaque titre avant de le télécharger : le bouton Écouter précède chaque bouton Télécharger quand un lien vérifié existe." data-en="27 songs — album “Fame” (Pt.1), album “Le Blues d’la Métropole” and final compilations Pt.2 and Pt.3 (8 tracks each, no duplicates). Listen to each track before downloading: the Listen button comes before each Download button whenever a verified link exists.">27 chansons — album « Fame » (Pt.1), album « Le Blues d’la Métropole » et compilations finales Pt.2 et Pt.3 (8 titres chacune, aucun doublon). Écoute chaque titre avant de le télécharger : le bouton Écouter précède chaque bouton Télécharger quand un lien vérifié existe.</p>
-    <p class="note" data-fr="13 MP3 vérifiés en ligne (HEAD 200, 5 déc. 2026). Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide." data-en="13 MP3s verified online (HEAD 200, Dec. 5, 2026). Payment (PayPal) is not connected yet: the buttons show “Payment coming soon” and no file is given away for free — except with a valid promo code.">13 MP3 vérifiés en ligne (HEAD 200, 5 déc. 2026). Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide.</p>
+    <p class="note" data-fr="13 MP3 vérifiés en ligne (HEAD 200, revérifiés le 11 déc. 2026) et branchés aux boutons Télécharger ; les 14 autres titres n’ont pas encore de MP3 (bouton Télécharger sans fichier, message honnête au clic). Écoute sur place dans le lecteur ci-dessous. Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide." data-en="13 MP3s verified online (HEAD 200, rechecked Dec. 11, 2026) and wired to the Download buttons; the other 14 tracks have no MP3 yet (Download button with no file, honest message on click). Listen on this page in the player below. Payment (PayPal) is not connected yet: the buttons show “Payment coming soon” and no file is given away for free — except with a valid promo code.">13 MP3 vérifiés en ligne (HEAD 200, 5 déc. 2026). Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide.</p>
     <p id="payment-msg" class="payment-msg" role="status" aria-live="polite"></p>
 <article class="album">
   <img class="cover" src="assets/covers/fame.jpg" alt="Pochette — Le Blues d’la Métropole" loading="lazy">
@@ -217,9 +434,9 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
   <p data-fr="Album — 20 mars 2026, 3 titres, production Steve Pronovost" data-en="Album — March 20, 2026, 3 tracks, produced by Steve Pronovost">Album — 20 mars 2026, 3 titres, production Steve Pronovost</p>
   <p><a href="https://open.spotify.com/album/2vq54X2TT9stb2eVKsnGv5" target="_blank" rel="noopener">Spotify</a></p>
   <ol class="tracks">
-        <li><span class="t-title">Le blues d&#x27;la Métropole</span> <span class="t-dur">· 4:10</span> <a class="listen" href="https://www.youtube.com/watch?v=F85xVHTyUq0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">N&#x27;importe Quoi</span> <span class="t-dur">· 4:40</span> <a class="listen" href="https://www.youtube.com/watch?v=lUmxTQ4RSJA" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Le Mouvement</span> <span class="t-dur">· 3:09</span> <a class="listen" href="https://www.youtube.com/watch?v=zCc1GyvhH1g" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Le blues d&#x27;la Métropole</span> <span class="t-dur">· 4:10</span> <a class="listen" href="https://www.youtube.com/watch?v=F85xVHTyUq0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="0" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/le-blues-dla-metropole.mp3" data-item="Le blues d&#x27;la Métropole" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">N&#x27;importe Quoi</span> <span class="t-dur">· 4:40</span> <a class="listen" href="https://www.youtube.com/watch?v=lUmxTQ4RSJA" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="1" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/n-importe-quoi.mp3" data-item="N&#x27;importe Quoi" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Le Mouvement</span> <span class="t-dur">· 3:09</span> <a class="listen" href="https://www.youtube.com/watch?v=zCc1GyvhH1g" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="2" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/le-mouvement.mp3" data-item="Le Mouvement" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
   </ol>
 </article>
     <article class="album">
@@ -228,14 +445,14 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
   <p data-fr="Compilation finale — 27 mars 2026, 8 titres" data-en="Final compilation — March 27, 2026, 8 tracks">Compilation finale — 27 mars 2026, 8 titres</p>
   <p><a href="https://open.spotify.com/album/7nKSMuYVgejKHM0ilg4tAU" target="_blank" rel="noopener">Spotify</a></p>
   <ol class="tracks">
-        <li><span class="t-title">Faith</span> <span class="t-dur">· 2:21</span> <a class="listen" href="https://www.youtube.com/watch?v=TMmBM9DWDuE" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Wild World</span> <span class="t-dur">· 3:23</span> <a class="listen" href="https://www.youtube.com/watch?v=w_1Qt4TAU20" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Wonderwall</span> <span class="t-dur">· 4:20</span> <a class="listen" href="https://www.youtube.com/watch?v=4qPj3zOzOUQ" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Fly</span> <span class="t-dur">· 4:08</span> <a class="listen" href="https://www.youtube.com/watch?v=Lqq7pw0XhLo" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Lithium</span> <span class="t-dur">· 4:13</span> <a class="listen" href="https://www.youtube.com/watch?v=UZV1uf0QVNo" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Under The Bridge</span> <span class="t-dur">· 4:17</span> <a class="listen" href="https://www.youtube.com/watch?v=4KJmpVd1ASs" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Knocking on Heavens Door</span> <span class="t-dur">· 5:41</span> <a class="listen" href="https://www.youtube.com/watch?v=IGUEg7vzPVw" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Faith to Black</span> <span class="t-dur">· 7:04</span> <a class="listen" href="https://www.youtube.com/watch?v=-FZSdG8DQe0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Faith</span> <span class="t-dur">· 2:21</span> <a class="listen" href="https://www.youtube.com/watch?v=TMmBM9DWDuE" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="3" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/faith.mp3" data-item="Faith" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Wild World</span> <span class="t-dur">· 3:23</span> <a class="listen" href="https://www.youtube.com/watch?v=w_1Qt4TAU20" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="4" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/wild-world.mp3" data-item="Wild World" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Wonderwall</span> <span class="t-dur">· 4:20</span> <a class="listen" href="https://www.youtube.com/watch?v=4qPj3zOzOUQ" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="5" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/wonderwall.mp3" data-item="Wonderwall" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Fly</span> <span class="t-dur">· 4:08</span> <a class="listen" href="https://www.youtube.com/watch?v=Lqq7pw0XhLo" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="6" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/fly.mp3" data-item="Fly" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Lithium</span> <span class="t-dur">· 4:13</span> <a class="listen" href="https://www.youtube.com/watch?v=UZV1uf0QVNo" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="7" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/lithium.mp3" data-item="Lithium" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Under The Bridge</span> <span class="t-dur">· 4:17</span> <a class="listen" href="https://www.youtube.com/watch?v=4KJmpVd1ASs" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="8" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/under-the-bridge.mp3" data-item="Under The Bridge" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Knocking on Heavens Door</span> <span class="t-dur">· 5:41</span> <a class="listen" href="https://www.youtube.com/watch?v=IGUEg7vzPVw" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="9" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/knocking-on-heavens-door.mp3" data-item="Knocking on Heavens Door" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Faith to Black</span> <span class="t-dur">· 7:04</span> <a class="listen" href="https://www.youtube.com/watch?v=-FZSdG8DQe0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="10" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/faith-to-black.mp3" data-item="Faith to Black" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
   </ol>
 </article>
     <article class="album">
@@ -244,14 +461,14 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
   <p data-fr="Compilation finale — 2026, 8 titres" data-en="Final compilation — 2026, 8 tracks">Compilation finale — 2026, 8 titres</p>
   <p><a href="https://open.spotify.com/artist/4s5m8jQ2YbIdDW7LzLVs73" target="_blank" rel="noopener">Spotify</a></p>
   <ol class="tracks">
-        <li><span class="t-title">Sit on Me</span> <span class="t-dur">· 3:25</span> <a class="listen" href="https://www.youtube.com/watch?v=Tjp6McJI6Z0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">21st Century Digital Boy</span> <span class="t-dur">· 2:50</span> <a class="listen" href="https://www.youtube.com/watch?v=bpvDRdkqc-A" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">She F****n Hate Me</span> <span class="t-dur">· 3:13</span> <a class="listen" href="https://www.youtube.com/watch?v=1BdEYreJ3ys" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Walk Foo Fighters</span> <span class="t-dur">· 4:20</span> <a class="listen" href="https://www.youtube.com/watch?v=9W2_ofHXN7Y" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Symphony of Destruction</span> <span class="t-dur">· 4:04</span> <a class="listen" href="https://www.youtube.com/watch?v=BELBN6KZ5uw" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">So What</span> <span class="t-dur">· 3:07</span> <a class="listen" href="https://www.youtube.com/watch?v=qZzzjAKNciA" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Walk</span> <span class="t-dur">· 5:21</span> <a class="listen" href="https://www.youtube.com/watch?v=Fbd6YcznD4s" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Cumbersome</span> <span class="t-dur">· 3:51</span> <a class="listen" href="https://www.youtube.com/watch?v=OoOE77vgdxM" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Sit on Me</span> <span class="t-dur">· 3:25</span> <a class="listen" href="https://www.youtube.com/watch?v=Tjp6McJI6Z0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="Sit on Me" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">21st Century Digital Boy</span> <span class="t-dur">· 2:50</span> <a class="listen" href="https://www.youtube.com/watch?v=bpvDRdkqc-A" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="21st Century Digital Boy" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">She F****n Hate Me</span> <span class="t-dur">· 3:13</span> <a class="listen" href="https://www.youtube.com/watch?v=1BdEYreJ3ys" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="She F****n Hate Me" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Walk Foo Fighters</span> <span class="t-dur">· 4:20</span> <a class="listen" href="https://www.youtube.com/watch?v=9W2_ofHXN7Y" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="Walk Foo Fighters" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Symphony of Destruction</span> <span class="t-dur">· 4:04</span> <a class="listen" href="https://www.youtube.com/watch?v=BELBN6KZ5uw" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="Symphony of Destruction" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">So What</span> <span class="t-dur">· 3:07</span> <a class="listen" href="https://www.youtube.com/watch?v=qZzzjAKNciA" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="So What" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Walk</span> <span class="t-dur">· 5:21</span> <a class="listen" href="https://www.youtube.com/watch?v=Fbd6YcznD4s" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="Walk" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Cumbersome</span> <span class="t-dur">· 3:51</span> <a class="listen" href="https://www.youtube.com/watch?v=OoOE77vgdxM" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="18" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/ftn/cumbersome-by-fame.mp3" data-item="Cumbersome" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
   </ol>
 </article>
     <article class="album">
@@ -260,19 +477,99 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
   <p data-fr="Compilation finale — 2026, 8 titres" data-en="Final compilation — 2026, 8 tracks">Compilation finale — 2026, 8 titres</p>
   <p><a href="https://open.spotify.com/artist/4s5m8jQ2YbIdDW7LzLVs73" target="_blank" rel="noopener">Spotify</a></p>
   <ol class="tracks">
-        <li><span class="t-title">Re Arranged</span> <span class="t-dur">· 5:06</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">BREAK STUFF</span> <span class="t-dur">· 2:48</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">AM I EVIL</span> <span class="t-dur">· 7:49</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Sad but True</span> <span class="t-dur">· 5:25</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Last Caress</span> <span class="t-dur">· 1:30</span> <a class="listen" href="https://www.youtube.com/watch?v=MDIXy6csV64" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Nothing Else Matters Ft A.W.</span> <span class="t-dur">· 4:57</span> <a class="listen" href="https://audiomack.com/dt-musix/song/fame-nothing-else-matters-ft-a-w" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Killing in tha name</span> <span class="t-dur">· 5:12</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
-        <li><span class="t-title">Smells like teen Spirit (Remix)</span> <span class="t-dur">· 3:31</span> <a class="listen" href="https://www.youtube.com/watch?v=3b8ZEh2RWY0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Re Arranged</span> <span class="t-dur">· 5:06</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a> <button type="button" class="dl-btn" data-item="Re Arranged" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">BREAK STUFF</span> <span class="t-dur">· 2:48</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a> <button type="button" class="dl-btn" data-item="BREAK STUFF" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">AM I EVIL</span> <span class="t-dur">· 7:49</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a> <button type="button" class="dl-btn" data-item="AM I EVIL" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Sad but True</span> <span class="t-dur">· 5:25</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a> <button type="button" class="dl-btn" data-item="Sad but True" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Last Caress</span> <span class="t-dur">· 1:30</span> <a class="listen" href="https://www.youtube.com/watch?v=MDIXy6csV64" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="dl-btn" data-item="Last Caress" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Nothing Else Matters Ft A.W.</span> <span class="t-dur">· 4:57</span> <a class="listen" href="https://audiomack.com/dt-musix/song/fame-nothing-else-matters-ft-a-w" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a> <button type="button" class="dl-btn" data-item="Nothing Else Matters Ft A.W." data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Killing in tha name</span> <span class="t-dur">· 5:12</span> <a class="listen" href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a> <button type="button" class="dl-btn" data-item="Killing in tha name" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
+        <li><span class="t-title">Smells like teen Spirit (Remix)</span> <span class="t-dur">· 3:31</span> <a class="listen" href="https://www.youtube.com/watch?v=3b8ZEh2RWY0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a> <button type="button" class="listen-mp3-btn" data-playlist-index="26" data-fr="Écouter le MP3" data-en="Listen to the MP3">Écouter le MP3</button> <button type="button" class="dl-btn" data-mp3="https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/smells-like-teen-spirit-remix.mp3" data-item="Smells like teen Spirit (Remix)" data-fr="Télécharger — 0,50 $ CA" data-en="Download — CA$0.50">Télécharger — 0,50 $ CA</button></li>
   </ol>
 </article>
   </section>
 
-  <section id="videos">
+  <section id="lecteur" class="page-section">
+<h2 class="sec" data-fr="Lecteur — 45 tours" data-en="Player — 45 RPM">Lecteur — 45 tours</h2>
+<div class="card lecteur-carte">
+<p class="lecteur-compte-ligne"><span id="lecteur-compte">13 titres jouables sur 27 au total.</span></p>
+<p class="lecteur-intro" data-fr="13 des 27 titres de Fame Style en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Les 14 autres titres n&#x27;ont pas encore de MP3 : ils restent en écoute externe (YouTube/Audiomack) et sont marqués « MP3 à venir ». Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide." data-en="13 of Fame Style&#x27;s 27 tracks in free on-page listening, track by track, in automatic shuffle play — each track once per cycle. The other 14 tracks have no MP3 yet: they stay on external listening (YouTube/Audiomack) and are marked “MP3 coming soon”. MP3 download stays paid (CA$0.50), except with a valid promo code.">13 des 27 titres de Fame Style en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Les 14 autres titres n&#x27;ont pas encore de MP3 : ils restent en écoute externe (YouTube/Audiomack) et sont marqués « MP3 à venir ». Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide.</p>
+<div class="lecteur-haut">
+  <div class="lecteur-platine">
+    <div id="lecteur-vinyle" class="vinyle" role="img" aria-label="Disque vinyle 45 tours — Fame Style">
+      <div class="vinyle-etiquette">
+        <span class="vinyle-nom">Fame Style</span>
+        <span class="vinyle-format">45 Tours</span>
+        <span class="vinyle-label">R3R Production</span>
+      </div>
+      <div class="vinyle-axe" aria-hidden="true"></div>
+    </div>
+    <div class="vinyle-bras" aria-hidden="true"><span class="vinyle-bras-pivot"></span></div>
+  </div>
+  <div class="lecteur-panneau">
+    <div class="lecteur-en-cours">
+      <img loading="lazy" id="lecteur-pochette" src="assets/covers/fame.jpg" alt="Pochette du titre en cours" width="76" height="76">
+      <div>
+        <div id="lecteur-titre" data-fr="Choisis un titre ci-dessous" data-en="Choose a track below">Choisis un titre ci-dessous</div>
+        <div id="lecteur-album">—</div>
+      </div>
+    </div>
+    <audio id="lecteur-audio" preload="metadata"></audio>
+    <div class="lecteur-controles">
+      <button id="lecteur-prev" type="button" aria-label="Titre précédent / Previous track"><span aria-hidden="true">◀◀</span></button>
+      <button id="lecteur-play" type="button" aria-label="Lecture / Pause — Play / Pause"><span class="lecteur-icone-lecture" aria-hidden="true">▶</span></button>
+      <button id="lecteur-next" type="button" aria-label="Titre suivant / Next track"><span aria-hidden="true">▶▶</span></button>
+    </div>
+    <p id="lecteur-etat" data-fr="En pause" data-en="Paused">En pause</p>
+    <p id="lecteur-mode" data-fr="Lecture aléatoire automatique" data-en="Automatic shuffle play">Lecture aléatoire automatique</p>
+    <div id="lecteur-progress" role="progressbar" aria-label="Progression / Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div id="lecteur-progress-barre"></div>
+    </div>
+    <div class="lecteur-temps-ligne"><span id="lecteur-temps">0:00 / 0:00</span></div>
+    <div class="lecteur-volume-ligne">
+      <label for="lecteur-volume"><span data-fr="Volume" data-en="Volume">Volume</span></label>
+      <input id="lecteur-volume" type="range" min="0" max="1" step="0.01" value="0.8">
+    </div>
+  </div>
+</div>
+<h3 class="lecteur-liste-titre" data-fr="Tous les titres" data-en="All tracks">Tous les titres</h3>
+<div id="lecteur-liste">
+<div class="lecteur-groupe"><img class="lecteur-groupe-pochette" src="assets/covers/fame.jpg" alt="Le Blues d&#x27;la Métropole" width="56" height="56" loading="lazy"><h4 class="lecteur-groupe-titre">Le Blues d&#x27;la Métropole</h4></div>
+<div class="lecteur-piste jouable" data-index="0" data-mid="r3r/fame-style/le-blues-dla-metropole" tabindex="0" role="button" aria-label="Écouter — Le blues d&#x27;la Métropole"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Le blues d&#x27;la Métropole</span><span class="lecteur-piste-meta">Le Blues d&#x27;la Métropole • 4:10</span></div>
+<div class="lecteur-piste jouable" data-index="1" data-mid="r3r/fame-style/n-importe-quoi" tabindex="0" role="button" aria-label="Écouter — N&#x27;importe Quoi"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">N&#x27;importe Quoi</span><span class="lecteur-piste-meta">Le Blues d&#x27;la Métropole • 4:40</span></div>
+<div class="lecteur-piste jouable" data-index="2" data-mid="r3r/fame-style/le-mouvement" tabindex="0" role="button" aria-label="Écouter — Le Mouvement"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Le Mouvement</span><span class="lecteur-piste-meta">Le Blues d&#x27;la Métropole • 3:09</span></div>
+<div class="lecteur-groupe"><img class="lecteur-groupe-pochette" src="assets/covers/fame.jpg" alt="Fame Style Compilation Pt.1" width="56" height="56" loading="lazy"><h4 class="lecteur-groupe-titre">Fame Style Compilation Pt.1</h4></div>
+<div class="lecteur-piste jouable" data-index="3" data-mid="r3r/fame-style/faith" tabindex="0" role="button" aria-label="Écouter — Faith"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Faith</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 2:21</span></div>
+<div class="lecteur-piste jouable" data-index="4" data-mid="r3r/fame-style/wild-world" tabindex="0" role="button" aria-label="Écouter — Wild World"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Wild World</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 3:23</span></div>
+<div class="lecteur-piste jouable" data-index="5" data-mid="r3r/fame-style/wonderwall" tabindex="0" role="button" aria-label="Écouter — Wonderwall"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Wonderwall</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 4:20</span></div>
+<div class="lecteur-piste jouable" data-index="6" data-mid="r3r/fame-style/fly" tabindex="0" role="button" aria-label="Écouter — Fly"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Fly</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 4:08</span></div>
+<div class="lecteur-piste jouable" data-index="7" data-mid="r3r/fame-style/lithium" tabindex="0" role="button" aria-label="Écouter — Lithium"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Lithium</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 4:13</span></div>
+<div class="lecteur-piste jouable" data-index="8" data-mid="r3r/fame-style/under-the-bridge" tabindex="0" role="button" aria-label="Écouter — Under The Bridge"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Under The Bridge</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 4:17</span></div>
+<div class="lecteur-piste jouable" data-index="9" data-mid="r3r/fame-style/knocking-on-heavens-door" tabindex="0" role="button" aria-label="Écouter — Knocking on Heavens Door"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Knocking on Heavens Door</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 5:41</span></div>
+<div class="lecteur-piste jouable" data-index="10" data-mid="r3r/fame-style/faith-to-black" tabindex="0" role="button" aria-label="Écouter — Faith to Black"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Faith to Black</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.1 • 7:04</span></div>
+<div class="lecteur-groupe"><img class="lecteur-groupe-pochette" src="assets/covers/compilation-pt2.jpg" alt="Fame Style Compilation Pt.2" width="56" height="56" loading="lazy"><h4 class="lecteur-groupe-titre">Fame Style Compilation Pt.2</h4></div>
+<div class="lecteur-piste non-jouable" data-index="11" data-mid="sit-on-me"><span class="lecteur-piste-titre">Sit on Me</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=Tjp6McJI6Z0" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="12" data-mid="21st-century-digital-boy"><span class="lecteur-piste-titre">21st Century Digital Boy</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=bpvDRdkqc-A" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="13" data-mid="she-fuckin-hate-me"><span class="lecteur-piste-titre">She F****n Hate Me</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=1BdEYreJ3ys" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="14" data-mid="walk-foo-fighters"><span class="lecteur-piste-titre">Walk Foo Fighters</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=9W2_ofHXN7Y" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="15" data-mid="symphony-of-destruction"><span class="lecteur-piste-titre">Symphony of Destruction</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=BELBN6KZ5uw" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="16" data-mid="so-what"><span class="lecteur-piste-titre">So What</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=qZzzjAKNciA" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="17" data-mid="walk"><span class="lecteur-piste-titre">Walk</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=Fbd6YcznD4s" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste jouable" data-index="18" data-mid="r3r/ftn/cumbersome-by-fame" tabindex="0" role="button" aria-label="Écouter — Cumbersome"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Cumbersome</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.2 • 3:51</span></div>
+<div class="lecteur-groupe"><img class="lecteur-groupe-pochette" src="assets/covers/compilation-pt3.jpg" alt="Fame Style Compilation Pt.3" width="56" height="56" loading="lazy"><h4 class="lecteur-groupe-titre">Fame Style Compilation Pt.3</h4></div>
+<div class="lecteur-piste non-jouable" data-index="19" data-mid="re-arranged"><span class="lecteur-piste-titre">Re Arranged</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="20" data-mid="break-stuff"><span class="lecteur-piste-titre">BREAK STUFF</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="21" data-mid="am-i-evil"><span class="lecteur-piste-titre">AM I EVIL</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="22" data-mid="sad-but-true"><span class="lecteur-piste-titre">Sad but True</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="23" data-mid="last-caress"><span class="lecteur-piste-titre">Last Caress</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://www.youtube.com/watch?v=MDIXy6csV64" target="_blank" rel="noopener" data-fr="Écouter — YouTube" data-en="Listen — YouTube">Écouter — YouTube</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="24" data-mid="nothing-else-matters-ft-a-w"><span class="lecteur-piste-titre">Nothing Else Matters Ft A.W.</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://audiomack.com/dt-musix/song/fame-nothing-else-matters-ft-a-w" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a></span></div>
+<div class="lecteur-piste non-jouable" data-index="25" data-mid="killing-in-tha-name"><span class="lecteur-piste-titre">Killing in tha name</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • <span class="track-soon" data-fr="MP3 à venir" data-en="MP3 coming soon">MP3 à venir</span></span> <span class="track-links"><a href="https://audiomack.com/dt-musix/album/fame-style" target="_blank" rel="noopener" data-fr="Écouter — Audiomack" data-en="Listen — Audiomack">Écouter — Audiomack</a></span></div>
+<div class="lecteur-piste jouable" data-index="26" data-mid="r3r/fame-style/smells-like-teen-spirit-remix" tabindex="0" role="button" aria-label="Écouter — Smells like teen Spirit (Remix)"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Smells like teen Spirit (Remix)</span><span class="lecteur-piste-meta">Fame Style Compilation Pt.3 • 3:31</span></div>
+</div>
+</div>
+</section>
+
+<section id="videos">
     <h2 data-fr="Vidéos" data-en="Videos">Vidéos</h2>
     <p data-fr="Chaîne YouTube « Fame » (@fame3394) et chaîne Topic Fame Style : 13 vidéos, 1 733 vues (vérifié le 5 décembre 2026)." data-en="YouTube channel “Fame” (@fame3394) and Fame Style Topic channel: 13 videos, 1,733 views (verified December 5, 2026).">Chaîne YouTube « Fame » (@fame3394) et chaîne Topic Fame Style : 13 vidéos, 1 733 vues (vérifié le 5 décembre 2026).</p>
     <p data-fr="En boucle :" data-en="On loop:">En boucle :</p>
@@ -298,7 +595,13 @@ body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(212,160
       <li data-fr="Forfait 5 chansons : 1,79 $ CA" data-en="5-song bundle: CA$1.79">Forfait 5 chansons : 1,79 $ CA</li>
       <li data-fr="Forfait 25 chansons : 7,90 $ CA" data-en="25-song bundle: CA$7.90">Forfait 25 chansons : 7,90 $ CA</li>
     </ul>
-    <p class="payment-note" data-fr="Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide." data-en="PayPal payment not connected yet — Payment coming soon. No file distributed for free except with a valid promo code.">Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide.</p>
+    <div class="promo-box" id="promo-box">
+<p><label for="promo-code"><span data-fr="Code promo" data-en="Promo code">Code promo</span></label>
+<input id="promo-code" type="text" autocomplete="off" placeholder="Code promo / Promo code" aria-label="Code promo / Promo code">
+<button type="button" id="promo-apply"><span data-fr="Appliquer" data-en="Apply">Appliquer</span></button></p>
+<p id="promo-msg" role="status" aria-live="polite"></p>
+</div>
+<p class="payment-note" data-fr="Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide." data-en="PayPal payment not connected yet — Payment coming soon. No file distributed for free except with a valid promo code.">Paiement PayPal non branché — Paiement bientôt disponible. Aucun fichier distribué gratuitement sauf code promo valide.</p>
   </section>
 
   <section id="label">
