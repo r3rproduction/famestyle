@@ -1,8 +1,8 @@
 {
-  "genere_le": "2026-12-09 (corrigé groupe E)",
+  "genere_le": "2026-12-12 (bascule 13 MP3 Fame Style retrouvés)",
   "total": 27,
-  "jouables": 13,
-  "non_jouables": 14,
+  "jouables": 26,
+  "non_jouables": 1,
   "titres": [
     {
       "titre": "Le blues d'la Métropole",
@@ -164,13 +164,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt2.jpg",
-      "mid": "sit-on-me",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/sit-on-me",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/sit-on-me.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=Tjp6McJI6Z0",
       "ecoute_label": "YouTube",
       "duree": "3:25",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "21st Century Digital Boy",
@@ -178,13 +178,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt2.jpg",
-      "mid": "21st-century-digital-boy",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/21st-century-digital-boy",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/21st-century-digital-boy.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=bpvDRdkqc-A",
       "ecoute_label": "YouTube",
       "duree": "2:50",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "She F****n Hate Me",
@@ -192,13 +192,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt2.jpg",
-      "mid": "she-fuckin-hate-me",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/she-fuckin-hate-me",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/she-fuckin-hate-me.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=1BdEYreJ3ys",
       "ecoute_label": "YouTube",
       "duree": "3:13",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Walk Foo Fighters",
@@ -206,13 +206,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt2.jpg",
-      "mid": "walk-foo-fighters",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/walk-foo-fighters",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/walk-foo-fighters.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=9W2_ofHXN7Y",
       "ecoute_label": "YouTube",
       "duree": "4:20",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Symphony of Destruction",
@@ -220,13 +220,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt2.jpg",
-      "mid": "symphony-of-destruction",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/symphony-of-destruction",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/symphony-of-destruction.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=BELBN6KZ5uw",
       "ecoute_label": "YouTube",
       "duree": "4:04",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "So What",
@@ -234,13 +234,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt2.jpg",
-      "mid": "so-what",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/so-what",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/so-what.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=qZzzjAKNciA",
       "ecoute_label": "YouTube",
       "duree": "3:07",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Walk",
@@ -248,13 +248,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt2.jpg",
-      "mid": "walk",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/walk",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/walk.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=Fbd6YcznD4s",
       "ecoute_label": "YouTube",
       "duree": "5:21",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Cumbersome",
@@ -290,13 +290,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt3.jpg",
-      "mid": "break-stuff",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/break-stuff",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/break-stuff.mp3",
+      "jouable": true,
       "ecoute_url": "https://audiomack.com/dt-musix/album/fame-style",
       "ecoute_label": "Audiomack",
       "duree": "2:48",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "AM I EVIL",
@@ -304,13 +304,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt3.jpg",
-      "mid": "am-i-evil",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/am-i-evil",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/am-i-evil.mp3",
+      "jouable": true,
       "ecoute_url": "https://audiomack.com/dt-musix/album/fame-style",
       "ecoute_label": "Audiomack",
       "duree": "7:49",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Sad but True",
@@ -318,13 +318,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt3.jpg",
-      "mid": "sad-but-true",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/sad-but-true",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/sad-but-true.mp3",
+      "jouable": true,
       "ecoute_url": "https://audiomack.com/dt-musix/album/fame-style",
       "ecoute_label": "Audiomack",
       "duree": "5:25",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Last Caress",
@@ -332,13 +332,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt3.jpg",
-      "mid": "last-caress",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/last-caress",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/last-caress.mp3",
+      "jouable": true,
       "ecoute_url": "https://www.youtube.com/watch?v=MDIXy6csV64",
       "ecoute_label": "YouTube",
       "duree": "1:30",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Nothing Else Matters Ft A.W.",
@@ -346,13 +346,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt3.jpg",
-      "mid": "nothing-else-matters-ft-a-w",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/nothing-else-matters-ft-a-w",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/nothing-else-matters-ft-a-w.mp3",
+      "jouable": true,
       "ecoute_url": "https://audiomack.com/dt-musix/song/fame-nothing-else-matters-ft-a-w",
       "ecoute_label": "Audiomack",
       "duree": "4:57",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Killing in tha name",
@@ -360,13 +360,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt3.jpg",
-      "mid": "killing-in-tha-name",
-      "mp3_url": null,
-      "jouable": false,
+      "mid": "r3r/fame-style/killing-in-tha-name",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/killing-in-tha-name.mp3",
+      "jouable": true,
       "ecoute_url": "https://audiomack.com/dt-musix/album/fame-style",
       "ecoute_label": "Audiomack",
       "duree": "5:12",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte)"
     },
     {
       "titre": "Smells like teen Spirit (Remix)",
