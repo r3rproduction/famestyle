@@ -328,6 +328,7 @@ input,select,textarea{max-width:100%}
 <script id="fame-stabilite-cellulaire-script">
 (function(){var meta=document.querySelector('meta[name="viewport"]');if(!meta)return;var original=meta.getAttribute('content')||'width=device-width, initial-scale=1';var timer=null;var pending=null;function reset(){var vv=window.visualViewport;if(vv&&Math.abs(vv.scale-1)<0.01)return;meta.setAttribute('content',original+', maximum-scale=1');clearTimeout(timer);timer=setTimeout(function(){meta.setAttribute('content',original);},350);}function schedule(){clearTimeout(pending);pending=setTimeout(reset,2000);}function cancel(){clearTimeout(pending);}function onEnd(e){if(!e.touches||e.touches.length===0)schedule();}document.addEventListener('touchstart',cancel,{passive:true});document.addEventListener('gesturestart',cancel,{passive:true});document.addEventListener('touchend',onEnd,{passive:true});document.addEventListener('touchcancel',onEnd,{passive:true});document.addEventListener('gestureend',schedule,{passive:true});})();
 </script>
+<link rel="preconnect" href="https://fame-server.thastevefame.workers.dev" crossorigin>
 </head>
 <body class="famestyle">
 <a href="#contenu" class="skip-link" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
@@ -348,7 +349,7 @@ input,select,textarea{max-width:100%}
     </div>
   </nav>
   <div class="hero">
-    <img class="profile-photo" src="assets/fame-style-photo.jpg" alt="Fame Style" width="320" height="320">
+    <img class="profile-photo" src="assets/fame-style-photo.jpg" alt="Fame Style" width="320" height="320" loading="lazy" decoding="async">
     <h1 data-fr="Tout sur Fame Style" data-en="All About Fame Style">Tout sur Fame Style</h1>
     <p class="tagline" data-fr="Remixes et covers, ton rock/reprise." data-en="Remixes and covers, rock/reprise tone.">Remixes et covers, ton rock/reprise.</p>
     <p class="hero-sub" data-fr="Chant : Steve Fame — Artiste de R3R Production / The Fame Corporation." data-en="Vocals: Steve Fame — Artist of R3R Production / The Fame Corporation.">Chant : Steve Fame — Artiste de R3R Production / The Fame Corporation.</p>
