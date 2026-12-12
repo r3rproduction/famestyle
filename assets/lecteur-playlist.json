@@ -1,8 +1,8 @@
 {
-  "genere_le": "2026-12-12 (bascule 13 MP3 Fame Style retrouvés)",
+  "genere_le": "2026-12-12 (Re Arranged retrouvé Audiomack, remasterisé, 27/27)",
   "total": 27,
-  "jouables": 26,
-  "non_jouables": 1,
+  "jouables": 27,
+  "non_jouables": 0,
   "titres": [
     {
       "titre": "Le blues d'la Métropole",
@@ -276,13 +276,13 @@
       "annee": "2026",
       "date_album": null,
       "pochette": "assets/covers/compilation-pt3.jpg",
-      "mid": "re-arranged",
-      "mp3_url": null,
-      "jouable": false,
-      "ecoute_url": "https://audiomack.com/dt-musix/album/fame-style",
+      "mid": "r3r/fame-style/re-arranged",
+      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/fame-style/re-arranged.mp3",
+      "jouable": true,
+      "ecoute_url": "https://audiomack.com/dt-musix/song/re-arranged-1",
       "ecoute_label": "Audiomack",
       "duree": "5:06",
-      "audit": "MP3 à venir"
+      "audit": "vérifié 2026-12-12 (HEAD 200, taille exacte 12243325)"
     },
     {
       "titre": "BREAK STUFF",
