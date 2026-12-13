@@ -25,6 +25,13 @@
 <style>
 /* Lettrage signature OMEGA AI — approuvé par Steve 2026-12-06 : serif blanc sur fond noir (navigation déjà sombre : pastille noire non nécessaire) */
 a.omega-ai-link,a.omega-ai-link:hover,a.omega-ai-link:focus{font-family:Georgia,'Times New Roman',Times,serif !important;color:#fff !important;}
+.fame-pin-btn,.fame-pin-btn-small{min-height:48px;padding:12px 20px;font-size:1rem}
+.fame-pin-input{min-height:48px;padding:12px 20px;font-size:1rem}
+.fame-pin-key{height:48px;min-height:48px}
+.fame-login-menu{border:1px solid var(--line,#ccc);border-radius:12px;padding:16px 18px;margin:16px 0;background:var(--panel,#fff);color:var(--ink,#111)}
+.fame-login-menu .fame-login-status{margin:0 0 12px;font-size:.92rem;color:var(--muted,#555)}
+.fame-login-menu-btn{appearance:none;min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid var(--ink,#111);background:var(--ink,#111);color:var(--bg,#fff);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.fame-login-menu-btn[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="assets/bunker-protocol.css">
 <!-- RELOOK-ARTISTES-B:DEBUT (bloc CSS additif, retirer = live octet pour octet) -->
@@ -781,6 +788,18 @@ refresh();
   <span class="bunker-badge-line">PROTOCOLE BUNKER v4 | ENCRYPTION: AES-512-QUANTUM</span>
 </a>
 
+<!-- Lot C B-d : double PIN / WebAuthn portail (menu connexion seul, fenêtres flottantes, Passer visible) -->
+<div id="fame-webauthn" hidden style="display:none!important" aria-hidden="true"></div>
+<div id="fame-pin" hidden aria-hidden="true"></div>
+<nav class="fame-login-menu" id="fame-login-menu" aria-label="Connexion">
+<p class="fame-login-status" id="fame-login-status">Non connecté.</p>
+<button class="fame-login-menu-btn" id="fame-login-open-btn" type="button">Connexion</button>
+<button class="fame-login-menu-btn" id="fame-login-logout-btn" type="button" hidden>Déconnexion</button>
+</nav>
+<script src="assets/fame-panels.js" defer></script><script src="assets/fame-core.js"></script><script src="assets/fame-webauthn.js"></script><script>window.FameWebAuthn&&FameWebAuthn.init({app:"famestyle",manageCredentials:false});</script><script src="assets/fame-pin.js"></script>
+<script src="assets/fame-login-float.js" defer data-app="famestyle"></script>
+<script src="assets/fame-device.js" defer data-app="famestyle"></script>
+<script src="assets/fame-pin-checkup.js" defer data-app="famestyle"></script><script>window.FamePin&&FamePin.init({app:"famestyle",portal:true});</script>
 <!-- OMEGA AI 100% : acces direct createur (17e element) + sessions stables -->
 <script defer src="assets/fame-creator-direct.js"></script>
 <script defer src="assets/fame-session-stable.js"></script>
