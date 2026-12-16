@@ -1053,5 +1053,114 @@ refreshLabels();
 })();
 </script>
 <script src="assets/creator-auto-download.js?v=20261215-million-promo" defer></script>
+
+<!-- FAMESTYLE-NOIR-PLATINE-2026 START -->
+<style id="famestyle-noir-platine">
+:root{--rl-accent:#e5e4e2;--rl-deep:#1c1c1e;--rl-bg:#000;--rl-card:rgba(22,22,24,.94);--rl-line:rgba(229,228,226,.55);--rl-glow:rgba(229,228,226,.20);--rl-ink:#f7f7f5}
+body,body.famestyle{background:radial-gradient(1100px 520px at 50% -80px,rgba(229,228,226,.18),transparent 62%),linear-gradient(180deg,#141416,#000 420px,#000) !important;color:#f7f7f5 !important}
+h1,h2,h3{color:#fff !important}
+h2{border-bottom:2px solid #e5e4e2 !important}
+a{color:#e5e4e2}
+a:hover{color:#fff}
+.main-nav,.site-header{background:rgba(0,0,0,.92) !important;border-bottom:2px solid #e5e4e2 !important}
+.brand{color:#fff !important}
+.hero .tagline,.hero-sub{color:#d8d8d6 !important}
+.hero-stats strong{color:#fff !important}
+.profile-photo{border:3px solid #e5e4e2 !important;box-shadow:0 0 28px rgba(229,228,226,.35) !important}
+section .card,.card{background:rgba(22,22,24,.94) !important;border:1px solid rgba(229,228,226,.45) !important}
+button,.btn,input[type="button"],input[type="submit"]{border-color:#e5e4e2}
+.lang-switch button.active{background:#e5e4e2 !important;color:#000 !important}
+#fame-share-top-button{border-color:#e5e4e2 !important;background:#fff !important;color:#000 !important}
+#fame-share-site{border-color:#e5e4e2 !important;background:#000 !important}
+[style*="#d40000"]{border-color:#e5e4e2 !important}
+:focus-visible{outline:3px solid #e5e4e2 !important;outline-offset:2px}
+/* Boutons de sections (comme Steve Fame) */
+#fs-section-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:1100px;margin:20px auto 6px;padding:0 16px}
+#fs-section-bar button{min-height:48px;padding:11px 18px;border-radius:999px;border:2px solid #e5e4e2;background:#000;color:#fff;font-family:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+#fs-section-bar button:hover{background:#1c1c1e}
+#fs-section-bar button.active{background:#e5e4e2;color:#000}
+/* Menu latéral (icône en haut à gauche, comme Steve Fame) */
+#fs-menu-btn{position:fixed;top:81px;left:14px;z-index:2000;width:48px;height:48px;border:2px solid #e5e4e2;border-radius:10px;background:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(229,228,226,.45)}
+#fs-menu-btn svg{width:24px;height:24px}
+#fs-menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:2001;display:none}
+#fs-menu-overlay.open{display:block}
+#fs-side-panel{position:fixed;top:0;left:0;bottom:0;width:min(320px,85vw);background:#0a0a0b;border-right:2px solid #e5e4e2;z-index:2002;transform:translateX(-105%);transition:transform .25s ease;padding:143px 20px 20px;overflow-y:auto}
+#fs-side-panel.open{transform:translateX(0)}
+#fs-side-panel h2{color:#e5e4e2;font-size:1.1rem;letter-spacing:.15em;text-transform:uppercase;margin:0 0 16px;border-bottom:none !important}
+#fs-side-panel button{display:block;width:100%;text-align:left;background:transparent;border:1px solid rgba(229,228,226,.6);border-radius:10px;color:#fff;padding:12px 14px;margin-bottom:10px;font-size:1rem;font-weight:bold;cursor:pointer;font-family:inherit;min-height:48px}
+#fs-side-panel button:hover{border-color:#fff}
+#fs-side-panel button.active{background:#e5e4e2;border-color:#e5e4e2;color:#000}
+#fs-side-panel a.eco-link{display:block;text-align:left;background:transparent;border:1px solid rgba(229,228,226,.6);border-radius:10px;color:#fff;padding:12px 14px;margin-bottom:10px;font-size:1rem;font-weight:bold;text-decoration:none}
+#fs-side-panel a.eco-link:hover{border-color:#fff}
+main>section.fs-hidden{display:none !important}
+</style>
+<script>
+(function(){
+if(document.getElementById('fs-section-bar'))return;
+var main=document.querySelector('main#contenu')||document.querySelector('main');
+if(!main)return;
+var sections=[].slice.call(main.querySelectorAll(':scope > section[id]')).filter(function(s){return s.id!=='fame-share-site'&&s.id.indexOf('promo')!==0;});
+if(!sections.length)return;
+function lang(){return (document.documentElement.lang||'fr').toLowerCase().indexOf('en')===0?'en':'fr';}
+function label(sec){
+  var h=sec.querySelector('h2');
+  if(h){var t=h.getAttribute(lang()==='en'?'data-en':'data-fr')||h.textContent.trim();if(t)return t.replace(/\s+/g,' ');}
+  return sec.id;
+}
+var bar=document.createElement('div');bar.id='fs-section-bar';bar.setAttribute('role','navigation');
+bar.setAttribute('aria-label','Sections Fame Style');
+var menuBtn=document.createElement('button');menuBtn.id='fs-menu-btn';menuBtn.type='button';
+menuBtn.setAttribute('aria-label','Menu des sections');menuBtn.setAttribute('aria-expanded','false');
+menuBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#e5e4e2" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+var overlay=document.createElement('div');overlay.id='fs-menu-overlay';
+var panel=document.createElement('aside');panel.id='fs-side-panel';panel.setAttribute('aria-label','Menu Fame Style');
+var current='all';
+var barBtns={},panelBtns={};
+function setActive(){
+  Object.keys(barBtns).forEach(function(k){barBtns[k].classList.toggle('active',k===current);});
+  Object.keys(panelBtns).forEach(function(k){panelBtns[k].classList.toggle('active',k===current);});
+}
+function show(id,scroll){
+  current=id;
+  sections.forEach(function(s){s.classList.toggle('fs-hidden',id!=='all'&&s.id!==id);});
+  setActive();
+  if(scroll){var t=id==='all'?bar:document.getElementById(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+function closeMenu(){panel.classList.remove('open');overlay.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}
+function addBtns(id,text){
+  var b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('data-fs-target',id);
+  b.addEventListener('click',function(){show(id,true);});
+  bar.appendChild(b);barBtns[id]=b;
+  var p=document.createElement('button');p.type='button';p.textContent=text;p.setAttribute('data-fs-target',id);
+  p.addEventListener('click',function(){closeMenu();show(id,true);});
+  panel.appendChild(p);panelBtns[id]=p;
+}
+var h2=document.createElement('h2');h2.textContent='Sections';panel.appendChild(h2);
+addBtns('all',lang()==='en'?'All sections':'Tout afficher');
+sections.forEach(function(s){addBtns(s.id,label(s));});
+var h2b=document.createElement('h2');h2b.textContent='Écosystème';h2b.style.marginTop='22px';panel.appendChild(h2b);
+[['R3R Production','https://r3rproduction.omegaai-fame.com'],['Steve Fame','https://stevefame.omegaai-fame.com'],['Fame Software','https://famesoftware.omegaai-fame.com'],['The Fame Corporation','https://thefamecorporation.omegaai-fame.com'],['OMEGA AI','https://omegaai-fame.com'],['Fame Poker — argent fictif','https://fame-poker.omegaai-fame.com/']].forEach(function(l){
+  var a=document.createElement('a');a.className='eco-link';a.href=l[1];a.textContent=l[0];panel.appendChild(a);
+});
+menuBtn.addEventListener('click',function(){
+  var open=panel.classList.toggle('open');overlay.classList.toggle('open',open);
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+});
+overlay.addEventListener('click',closeMenu);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+var share=document.getElementById('fame-share-top-wrap');
+if(share&&share.parentNode){share.parentNode.insertBefore(bar,share.nextSibling);}
+else{main.parentNode.insertBefore(bar,main);}
+document.body.appendChild(menuBtn);document.body.appendChild(overlay);document.body.appendChild(panel);
+show('all',false);
+/* Liens d'ancre internes : afficher la section visée */
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
+  var id=a.getAttribute('href').slice(1);
+  if(id&&document.getElementById(id)&&sections.some(function(s){return s.id===id;})){show(id,false);}
+});
+})();
+</script>
+<!-- FAMESTYLE-NOIR-PLATINE-2026 END -->
 </body>
 </html>
