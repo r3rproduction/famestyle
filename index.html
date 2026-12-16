@@ -490,7 +490,7 @@ input,select,textarea{font-size:16px!important}
   <section id="discographie">
     <h2 data-fr="Discographie" data-en="Discography">Discographie</h2>
     <p data-fr="27 chansons — album « Fame » (Pt.1), album « Le Blues d’la Métropole » et compilations finales Pt.2 et Pt.3 (8 titres chacune, aucun doublon). Écoute chaque titre avant de le télécharger : le bouton Écouter précède chaque bouton Télécharger quand un lien vérifié existe." data-en="27 songs — album “Fame” (Pt.1), album “Le Blues d’la Métropole” and final compilations Pt.2 and Pt.3 (8 tracks each, no duplicates). Listen to each track before downloading: the Listen button comes before each Download button whenever a verified link exists.">27 chansons — album « Fame » (Pt.1), album « Le Blues d’la Métropole » et compilations finales Pt.2 et Pt.3 (8 titres chacune, aucun doublon). Écoute chaque titre avant de le télécharger : le bouton Écouter précède chaque bouton Télécharger quand un lien vérifié existe.</p>
-    <p class="note" data-fr="27 MP3 vérifiés en ligne (HEAD 200, revérifiés le 12 déc. 2026) et branchés aux boutons Télécharger ; « Re Arranged » a été retrouvé sur Audiomack officiel, remasterisé et branché. Écoute sur place dans le lecteur ci-dessous. Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide." data-en="27 MP3s verified online (HEAD 200, rechecked Dec. 12, 2026) and wired to the Download buttons; “Re Arranged” was recovered from official Audiomack, remastered and wired in. Listen on this page in the player below. Payment (PayPal) is not connected yet: the buttons show “Payment coming soon” and no file is given away for free — except with a valid promo code.">27 MP3 vérifiés en ligne (HEAD 200, 12 déc. 2026). Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide.</p>
+    <p class="note" data-fr="27 MP3 vérifiés en ligne (HEAD 200, revérifiés le 12 déc. 2026) et branchés aux boutons Télécharger ; « Re Arranged » a été retrouvé sur Audiomack officiel, remasterisé et branché. Écoute sur place dans le lecteur ci-dessous. Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide." data-en="27 MP3s verified online (HEAD 200, rechecked Dec. 12, 2026) and wired to the Download buttons; “Re Arranged” was recovered from official Audiomack, remastered and wired in. Listen on this page in the player below. Payment (PayPal) is not connected yet: the buttons show “Payment coming soon” and no file is given away for free — except with a valid promo code or the creator account (free for life).">27 MP3 vérifiés en ligne (HEAD 200, 12 déc. 2026). Le paiement (PayPal) n’est pas encore branché : les boutons affichent « Paiement bientôt disponible » et aucun fichier n’est distribué gratuitement — sauf avec un code promo valide.</p>
     <p id="payment-msg" class="payment-msg" role="status" aria-live="polite"></p>
 <article class="album">
   <img class="cover" src="assets/covers/fame.jpg" alt="Pochette — Le Blues d’la Métropole" loading="lazy" decoding="async">
@@ -557,7 +557,7 @@ input,select,textarea{font-size:16px!important}
 <h2 class="sec" data-fr="Lecteur — 45 tours" data-en="Player — 45 RPM">Lecteur — 45 tours</h2>
 <div class="card lecteur-carte">
 <p class="lecteur-compte-ligne"><span id="lecteur-compte">27 titres jouables sur 27 au total.</span></p>
-<p class="lecteur-intro" data-fr="27 des 27 titres de Fame Style en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide." data-en="27 of Fame Style&#x27;s 27 tracks in free on-page listening, track by track, in automatic shuffle play — each track once per cycle. MP3 download stays paid (CA$0.50), except with a valid promo code.">27 des 27 titres de Fame Style en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide.</p>
+<p class="lecteur-intro" data-fr="27 des 27 titres de Fame Style en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide ou compte créateur (gratuit à vie)." data-en="27 of Fame Style&#x27;s 27 tracks in free on-page listening, track by track, in automatic shuffle play — each track once per cycle. MP3 download stays paid (CA$0.50), except with a valid promo code.">27 des 27 titres de Fame Style en écoute gratuite sur place, titre par titre, en lecture aléatoire automatique — chaque titre une seule fois par cycle. Le téléchargement MP3 reste payant (0,50 $ CA), sauf code promo valide.</p>
 <div class="lecteur-haut">
   <div class="lecteur-platine">
     <div id="lecteur-vinyle" class="vinyle" role="img" aria-label="Disque vinyle 45 tours — Fame Style">
@@ -863,10 +863,41 @@ var PROMO_KEY='famestyle_promo';
 var promoExpiresAt=null;var promoUnlocked=false;
 function isEn(){return (document.documentElement.lang||'fr').indexOf('en')===0;}
 function fmtDate(iso){if(!iso)return '';try{var d=new Date(iso);if(isNaN(d.getTime()))return iso;return d.toLocaleDateString(isEn()?'en-CA':'fr-CA',{year:'numeric',month:'long',day:'numeric'});}catch(e){return iso;}}
-function okText(){var b=isEn()?'Code accepted \u2014 free unlimited downloads':'Code accepté \u2014 téléchargements gratuits et illimités';var d=fmtDate(promoExpiresAt);return d?b+(isEn()?' (valid until '+d+')':' (valide jusqu\u2019au '+d+')'):b;}
+function okText(){if(window.__fameCreatorLifetime)return isEn()?'Creator account \u2014 all downloads free for life':'Compte cr\u00e9ateur \u2014 tous les t\u00e9l\u00e9chargements gratuits \u00e0 vie';var b=isEn()?'Code accepted \u2014 free unlimited downloads':'Code accepté \u2014 téléchargements gratuits et illimités';var d=fmtDate(promoExpiresAt);return d?b+(isEn()?' (valid until '+d+')':' (valide jusqu\u2019au '+d+')'):b;}
 function readStored(){try{var raw=localStorage.getItem(PROMO_KEY);if(!raw)return false;var d=JSON.parse(raw);if(!d||!d.expires_at)return false;var t=Date.parse(d.expires_at);if(isNaN(t)||t<=Date.now())return false;promoExpiresAt=d.expires_at;return true;}catch(e){return false;}}
 function clearStored(){try{localStorage.removeItem(PROMO_KEY);}catch(e){}promoExpiresAt=null;}
 promoUnlocked=readStored();if(!promoUnlocked)clearStored();
+/* CREATOR-DOWNLOADS-FOREVER-2026-12-15: le compte createur verifie par le
+   serveur debloque tous les telechargements gratuitement a vie. Aucun code
+   promo requis pour Steve; les visiteurs gardent le parcours payant/promo. */
+(function(){
+  var CREATOR_KEY='famestyle_promo';
+  var lastCreatorToken=null;
+  function creatorStored(){try{var d=JSON.parse(localStorage.getItem(CREATOR_KEY)||'null');return !!(d&&d.creator_lifetime);}catch(e){return false;}}
+  function creatorRefresh(){try{refreshLabels();}catch(e){}}
+  function creatorClear(){window.__fameCreatorLifetime=false;if(creatorStored()){try{localStorage.removeItem(CREATOR_KEY);}catch(e){}promoUnlocked=false;promoExpiresAt=null;creatorRefresh();}}
+  function checkCreatorDownloads(){
+    var token='';try{token=localStorage.getItem('fame-login-session')||'';}catch(e){}
+    if(token===lastCreatorToken)return;
+    lastCreatorToken=token;
+    if(!token){creatorClear();return;}
+    fetch('https://fame-server.thastevefame.workers.dev/api/creator/downloads/entitlement',{headers:{'x-login-session':token}})
+      .then(function(r){return r.json().then(function(d){return{status:r.status,data:d||{}};});})
+      .then(function(res){
+        var d=res.data||{};
+        if(res.status===200&&d.creator===true&&d.downloads&&d.downloads.free===true&&d.downloads.lifetime===true){
+          window.__fameCreatorLifetime=true;promoUnlocked=true;promoExpiresAt=null;
+          try{localStorage.setItem(CREATOR_KEY,JSON.stringify({expires_at:'2999-12-31T23:59:59.000Z',creator_lifetime:true,scope:'all-downloads'}));}catch(e){}
+          creatorRefresh();
+        }else{creatorClear();}
+      }).catch(function(){});
+  }
+  checkCreatorDownloads();
+  setInterval(checkCreatorDownloads,2000);
+  document.addEventListener('fame-creator-direct',checkCreatorDownloads);
+  window.addEventListener('storage',checkCreatorDownloads);
+})();
+
 function saveBlob(blob,name){var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
 function dlOne(u){var name=u.split('?')[0].split('/').pop()||'track.mp3';fetch(u).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.blob();}).then(function(b){saveBlob(b,name);}).catch(function(){var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();});}
 function msgFor(btn){var li=btn.closest('li');var m=li?li.querySelector('.dl-msg'):null;if(!m){m=document.createElement('span');m.className='dl-msg';m.setAttribute('role','status');btn.insertAdjacentElement('afterend',m);}return m;}
